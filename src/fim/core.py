@@ -15,7 +15,7 @@ import json
 import os
 import stat
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 CHUNK = 1024 * 1024
@@ -104,7 +104,7 @@ def build_baseline(root: str | Path, exclude: list[str] | None = None) -> Baseli
     root = Path(root)
     if not root.is_dir():
         raise BaselineError(f"not a directory: {root}")
-    return Baseline(str(root.resolve()), datetime.now(timezone.utc).isoformat(), scan(root, exclude))
+    return Baseline(str(root.resolve()), datetime.now(UTC).isoformat(), scan(root, exclude))
 
 
 def _signature(payload: bytes, key: bytes) -> str:

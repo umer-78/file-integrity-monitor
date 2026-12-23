@@ -9,7 +9,7 @@ description = "Host file integrity monitor: SHA-256 baselines with HMAC signing,
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Umer Hashmi" }]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff==0.16.8"]
